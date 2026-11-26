@@ -390,7 +390,7 @@ export default function Contact() {
 
               {/* WhatsApp Card */}
               <a
-                href="https://wa.me/6281283626210"
+                href="https://wa.me/6287723759905"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-3.5 rounded-2xl border border-zinc-800/90 bg-zinc-900/60 hover:bg-zinc-800/80 hover:border-emerald-500/50 transition-all flex items-center justify-between group"

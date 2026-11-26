@@ -64,9 +64,9 @@ export const SITE_CONFIG = {
     'Portofolio Muhammad Danish Ardyanda, web & mobile developer dari SMK IDN Boarding School yang sedang magang di Antaloka Mitra Solusi. Next.js, Flutter, Laravel.',
   url: 'https://danishardyanda.my.id',
   contacts: {
-    whatsappNumber: '6281283626210',
-    whatsappFormatted: '+62 812-8362-6210',
-    whatsappUrl: 'https://wa.me/6281283626210',
+    whatsappNumber: '6287723759905',
+    whatsappFormatted: '+62 877-2375-9905',
+    whatsappUrl: 'https://wa.me/6287723759905',
     instagram: '@danishrya',
     instagramUrl: 'https://instagram.com/danishrya',
     github: 'danishrya',

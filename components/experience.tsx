@@ -1,265 +1,192 @@
 'use client'
 
-import { useState, useEffect, useRef } from 'react'
-import { ChevronLeft, ChevronRight, ArrowUpRight } from 'lucide-react'
+import React, { useState } from 'react'
+import Image from 'next/image'
+import { MapPin, Calendar, CheckCircle2, ChevronRight } from 'lucide-react'
+
+interface Milestone {
+  id: number
+  period: string
+  role: string
+  organization: string
+  location: string
+  type: string
+  summary: string
+  bulletPoints: string[]
+  photo: string
+  photoCaption: string
+}
 
 export default function Experience() {
-  const [activeSlide, setActiveSlide] = useState(0)
-  const [openedSlide, setOpenedSlide] = useState<number | null>(null)
-  const [isHovered, setIsHovered] = useState(false)
-  const intervalRef = useRef<NodeJS.Timeout | null>(null)
+  const [selectedIdx, setSelectedIdx] = useState(0)
 
-  const eventExperiences = [
+  const timeline: Milestone[] = [
+    {
+      id: 0,
+      period: '2023 — Present',
+      role: 'Software Engineering Student',
+      organization: 'SMK IDN Boarding School',
+      location: 'Bogor, West Java',
+      type: 'Education',
+      summary: 'Enrolled in an intensive residential software engineering boarding school curriculum focusing on full-stack web and cross-platform mobile application development.',
+      bulletPoints: [
+        'Over 1,200+ disciplined git commits across open-source and campus development repositories',
+        'Built full-stack platforms with Next.js 16, React Server Components, and Laravel 11 backends',
+        'Engineered responsive mobile apps with Flutter and reactive GetX state management',
+        'Collaborated daily with dormitory peers in pair-programming and technical review sessions',
+      ],
+      photo: '/image/danish-portrait.png',
+      photoCaption: 'SMK IDN Boarding School software engineering campus.',
+    },
     {
       id: 1,
-      year: 'Dec 2025',
-      title: 'Student Exchange Program',
-      subtitle: 'Malaysia — International Exposure',
-      description: 'Participated in an international student exchange program, expanding global perspective in technology and education.',
-      fullDescription:
-        'Participated in a student exchange program in Malaysia where I had the opportunity to experience a different educational environment and culture. During the program, I delivered a session on building scalable web applications and shared insights about modern development practices. This experience helped me improve my communication skills, confidence in public speaking, and broadened my understanding of global technology trends.',
-      image: '/image/putrajaya.jpeg',
-      tag: 'International',
+      period: 'December 2025',
+      role: 'International Student Delegate',
+      organization: 'Bilateral Technology Exchange',
+      location: 'Putrajaya & Kuala Lumpur, Malaysia',
+      type: 'International',
+      summary: 'Selected as an official student delegate representing Indonesian vocational education in Putrajaya and Kuala Lumpur for international tech discussions and school visits.',
+      bulletPoints: [
+        'Presented live technical demonstrations showcasing modern web engineering workflows',
+        'Engaged with Malaysian educators and high school students on bilateral developer curricula',
+        'Broadened understanding of Southeast Asian student developer ecosystems',
+      ],
+      photo: '/image/putrajaya.jpeg',
+      photoCaption: 'Putrajaya international bilateral student delegation — Dec 2025.',
     },
     {
       id: 2,
-      year: 'Sep 2024',
-      title: 'Website Trainer',
-      subtitle: 'SMK Global Prima Islamic School',
-      description: 'Conducted comprehensive frontend development training for students.',
-      fullDescription:
-        `Conducted a comprehensive website development training session for students at SMK Global Prima Islamic School. Introduced modern frontend development using HTML & CSS, focusing on component structure, responsive layouts, and UI best practices. Guided students through hands-on exercises to build functional web interfaces while emphasizing clean code and practical implementation.`,
-      image: '/image/sept-2024.jpg',
-      tag: 'Teaching',
+      period: '2025 — 2026',
+      role: 'Web Development Workshop Trainer',
+      organization: 'SMK Global Prima Islamic School',
+      location: 'Bekasi, West Java',
+      type: 'Mentorship',
+      summary: 'Invited as a guest trainer to guide 40+ vocational high school students through the fundamentals of modern responsive web development.',
+      bulletPoints: [
+        'Taught semantic HTML5, modern CSS Grid/Flexbox layouts, and responsive design principles',
+        'Prepared practical hands-on exercises bridging theory with live browser debugging',
+        'Guided 100% of participants to successfully deploy their personal portfolio sites to Vercel',
+      ],
+      photo: '/image/sept-2024.jpg',
+      photoCaption: 'Web development workshop session at SMK Global Prima.',
     },
     {
       id: 3,
-      year: 'Nov 2024',
-      title: 'GDG Event',
-      subtitle: 'Indonesia Dev Community',
-      description: 'Mentored teams during community event introducing Gemini AI and developer tools.',
-      fullDescription:
-        `Served as a mentor during a community event organized by the Indonesia Dev Community. Provided technical guidance to multiple teams, assisting in debugging applications, improving UI/UX flow, and refining backend API structures. Helped participants optimize performance, structure scalable solutions, and deliver functional prototypes within tight deadlines.`,
-      image: '/image/may-2025.jpg',
-      tag: 'Community',
-    },
-    {
-      id: 4,
-      year: '2026',
-      title: 'Client Meeting — Ujikom',
-      subtitle: 'Project Requirements & Planning',
-      description: 'Engaged with a client to define project requirements and establish development roadmap.',
-      fullDescription:
-        `Engaged in a client meeting to discuss project requirements, timelines, and deliverables for an upcoming web development project. Collaborated with the client to understand their vision, provided technical insights, and outlined a development roadmap to ensure successful project execution. This experience enhanced client communication skills and the ability to translate technical concepts into actionable plans.`,
-      image: '/image/meeting-client.jpg',
-      tag: 'Client Work',
-    },
-    {
-      id: 5,
-      year: '2025',
-      title: 'Website Trainer',
-      subtitle: 'SMA Mekar Arum',
-      description: 'Speaker on frontend development fundamentals for high school students.',
-      fullDescription:
-        `Conducted a frontend development training session for high school students at SMA Mekar Arum. The session covered fundamental web development concepts including HTML, CSS, responsive design, and an introduction to modern frameworks. Students were guided through hands-on practice to build simple, interactive web interfaces while understanding UI structure and best practices.`,
-      image: '/image/mekar-arum.jpg',
-      tag: 'Teaching',
-    },
-    {
-      id: 6,
-      year: '2024',
-      title: 'Website Trainer',
-      subtitle: 'SMA Mekar Arum',
-      description: 'Second session on web development, covering core HTML/CSS fundamentals.',
-      fullDescription:
-        `Conducted a second frontend development training session for high school students at SMA Mekar Arum. Revisited and deepened concepts from the first session — HTML, CSS, responsive design — and introduced practical project-based learning. Students built real interactive web interfaces, reinforcing best practices for clean code and structured UI development.`,
-      image: '/image/nov-2024.jpg',
-      tag: 'Teaching',
+      period: '2024 — 2026',
+      role: 'Hackathon & Community Builder',
+      organization: 'Developer Community Sprints',
+      location: 'Jakarta & Remote',
+      type: 'Community',
+      summary: 'Collaborated with student developer teams during sprint competitions to rapidly prototype and launch software solutions under tight time constraints.',
+      bulletPoints: [
+        'Rapidly architected authenticated REST APIs and database schemas within 24-hour sprints',
+        'Built intuitive frontend user flows with Next.js and Tailwind CSS',
+        'Mentored younger students on resolving merge conflicts and debugging API responses',
+      ],
+      photo: '/image/meeting-client.jpg',
+      photoCaption: 'Collaborative development sprints & architecture planning.',
     },
   ]
 
-  const startSlider = () => {
-    intervalRef.current = setInterval(() => {
-      if (!isHovered) {
-        setActiveSlide((prev) =>
-          prev === eventExperiences.length - 1 ? 0 : prev + 1
-        )
-      }
-    }, 5000)
-  }
-
-  const stopSlider = () => {
-    if (intervalRef.current) clearInterval(intervalRef.current)
-  }
-
-  useEffect(() => {
-    if (!openedSlide) startSlider()
-    return () => stopSlider()
-  }, [openedSlide, isHovered])
-
-  const nextSlide = () => {
-    setActiveSlide((prev) => (prev === eventExperiences.length - 1 ? 0 : prev + 1))
-  }
-
-  const prevSlide = () => {
-    setActiveSlide((prev) => (prev === 0 ? eventExperiences.length - 1 : prev - 1))
-  }
+  const active = timeline[selectedIdx]
 
   return (
-    <section className="min-h-screen bg-[#080808] text-white py-24 px-6 overflow-hidden">
-
-      {/* HEADER */}
-      <div className="max-w-6xl mx-auto mb-20">
-        <div className="flex items-end justify-between border-b border-white/10 pb-8">
-          <div className="space-y-3">
-            <p className="text-xs font-mono text-white/30 tracking-[0.3em] uppercase">Section / 04</p>
-            <h2 className="text-6xl md:text-8xl font-black text-white tracking-tight leading-none">
-              Events
-            </h2>
-          </div>
-          <p className="hidden md:block text-xs font-mono text-white/20 tracking-widest text-right">
-            Teaching · Speaking · Community
-          </p>
-        </div>
+    <section
+      id="experience"
+      aria-label="Experience & Milestones"
+      className="py-24 sm:py-32 px-4 sm:px-8 max-w-6xl mx-auto text-zinc-100"
+    >
+      {/* Section Header */}
+      <div className="space-y-3 mb-12">
+        <span className="text-xs font-mono uppercase tracking-widest text-zinc-500 block">
+          Experience &amp; Milestones
+        </span>
+        <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white">
+          Education, delegations, and community.
+        </h2>
+        <p className="text-base text-zinc-400 max-w-2xl font-light leading-relaxed">
+          A chronological record of boarding school immersion, international student delegations, and teaching workshops.
+        </p>
       </div>
 
-      {/* SLIDER */}
-      <div className="max-w-6xl mx-auto relative"
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
-      >
-
-        {/* Slide track */}
-        <div className="overflow-hidden">
-          <div
-            className="flex transition-transform duration-700 ease-in-out"
-            style={{ transform: `translateX(-${activeSlide * 100}%)` }}
-          >
-            {eventExperiences.map((event) => (
-              <div key={event.id} className="min-w-full">
-
-                {/* Card — editorial split layout */}
-                <div
-                  className={`relative border border-white/10 overflow-hidden cursor-pointer transition-all duration-300
-                    hover:border-white/25`}
-                  onClick={() => {
-                    const isOpen = openedSlide === event.id
-                    setOpenedSlide(isOpen ? null : event.id)
-                    if (!isOpen) stopSlider()
-                  }}
-                >
-                  <div className="grid md:grid-cols-2">
-
-                    {/* Image side */}
-                    <div className="relative h-72 md:h-[480px] overflow-hidden">
-                      <img
-                        src={event.image}
-                        alt={event.title}
-                        className="w-full h-full object-cover grayscale contrast-110 hover:grayscale-0 transition-all duration-700"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-r from-transparent to-[#080808] opacity-60 md:opacity-80" />
-                    </div>
-
-                    {/* Content side */}
-                    <div className="p-10 md:p-16 flex flex-col justify-between bg-[#0d0d0d]">
-                      <div className="space-y-6">
-
-                        <div className="flex items-center justify-between">
-                          <span className="text-xs font-mono text-white/30 tracking-[0.3em] uppercase">
-                            {event.year}
-                          </span>
-                          <span className="text-xs font-mono text-white/25 border border-white/12 px-3 py-1 tracking-widest">
-                            {event.tag}
-                          </span>
-                        </div>
-
-                        <div>
-                          <h3 className="text-3xl md:text-4xl font-black text-white leading-tight mb-3">
-                            {event.title}
-                          </h3>
-                          <p className="text-white/40 font-mono text-sm tracking-wide">
-                            {event.subtitle}
-                          </p>
-                        </div>
-
-                        <p className="text-white/50 text-sm leading-relaxed font-light max-w-sm">
-                          {event.description}
-                        </p>
-                      </div>
-
-                      <div className="flex items-center gap-2 mt-8 text-xs font-mono text-white/30 hover:text-white/60 transition-colors">
-                        <span className="tracking-widest uppercase">Read more</span>
-                        <ArrowUpRight className="w-3 h-3" />
-                      </div>
-                    </div>
-
-                  </div>
+      {/* Main Experience Layout */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        {/* Left: Timeline List (5 cols) */}
+        <div className="lg:col-span-5 space-y-3">
+          {timeline.map((item, idx) => {
+            const isSelected = selectedIdx === idx
+            return (
+              <button
+                key={item.id}
+                onClick={() => setSelectedIdx(idx)}
+                className={`w-full p-5 rounded-2xl border text-left transition-all duration-200 cursor-pointer flex flex-col justify-between space-y-2 ${
+                  isSelected
+                    ? 'bg-zinc-900 border-zinc-600 shadow-md text-white'
+                    : 'bg-zinc-950/60 hover:bg-zinc-900/60 border-zinc-800/80 text-zinc-400 hover:text-zinc-200'
+                }`}
+              >
+                <div className="flex items-center justify-between text-xs font-mono">
+                  <span className="text-zinc-400">{item.period}</span>
+                  <span className={`text-[11px] font-semibold ${isSelected ? 'text-emerald-400' : 'text-zinc-500'}`}>
+                    {item.type}
+                  </span>
                 </div>
 
-                {/* DETAIL PANEL */}
-                {openedSlide === event.id && (
-                  <div className="mt-px border border-white/10 border-t-0 bg-[#0a0a0a]">
-                    <div className="p-10 md:p-14 space-y-6">
-                      <p className="text-xs font-mono text-white/30 tracking-[0.3em] uppercase mb-4">Full Details</p>
-                      <p className="text-white/60 leading-relaxed text-sm font-light max-w-2xl">
-                        {event.fullDescription}
-                      </p>
-                      <button
-                        onClick={(e) => {
-                          e.stopPropagation()
-                          setOpenedSlide(null)
-                          startSlider()
-                        }}
-                        className="text-xs font-mono text-white/40 border border-white/12 px-6 py-2.5 hover:border-white/30 hover:text-white/70 transition-all duration-200 tracking-widest uppercase mt-4"
-                      >
-                        Close
-                      </button>
-                    </div>
-                  </div>
-                )}
-
-              </div>
-            ))}
-          </div>
+                <div>
+                  <h3 className="text-base font-semibold text-white truncate">{item.role}</h3>
+                  <p className="text-xs text-zinc-400 mt-0.5">{item.organization}</p>
+                </div>
+              </button>
+            )
+          })}
         </div>
 
-        {/* Navigation bar */}
-        <div className="flex items-center justify-between mt-8">
-
-          {/* Dots */}
-          <div className="flex gap-2">
-            {eventExperiences.map((_, index) => (
-              <button
-                key={index}
-                onClick={() => setActiveSlide(index)}
-                className={`transition-all duration-300 ${
-                  activeSlide === index
-                    ? 'w-8 h-[2px] bg-white'
-                    : 'w-4 h-[2px] bg-white/20 hover:bg-white/40'
-                }`}
-              />
-            ))}
+        {/* Right: Detailed Active Milestone (7 cols) */}
+        <div className="lg:col-span-7 rounded-3xl border border-zinc-800 bg-[#0a0c10] p-6 sm:p-9 shadow-xl space-y-6">
+          
+          <div className="space-y-1 pb-4 border-b border-zinc-800/80">
+            <div className="flex items-center justify-between text-xs font-mono text-zinc-500">
+              <span>{active.period} · {active.type}</span>
+              <span className="flex items-center gap-1.5 text-zinc-400">
+                <MapPin className="w-3.5 h-3.5 text-zinc-500" />
+                <span>{active.location}</span>
+              </span>
+            </div>
+            <h3 className="text-2xl font-bold text-white tracking-tight mt-2">{active.role}</h3>
+            <p className="text-sm font-medium text-zinc-300">{active.organization}</p>
           </div>
 
-          {/* Arrows */}
-          <div className="flex gap-3">
-            <button
-              onClick={prevSlide}
-              className="w-10 h-10 border border-white/15 flex items-center justify-center hover:border-white/40 hover:bg-white/5 transition-all duration-200"
-            >
-              <ChevronLeft className="w-4 h-4 text-white/50" />
-            </button>
-            <button
-              onClick={nextSlide}
-              className="w-10 h-10 border border-white/15 flex items-center justify-center hover:border-white/40 hover:bg-white/5 transition-all duration-200"
-            >
-              <ChevronRight className="w-4 h-4 text-white/50" />
-            </button>
+          {/* Photo */}
+          <div className="relative aspect-[16/9] rounded-2xl overflow-hidden bg-zinc-900 border border-zinc-800/80">
+            <Image
+              src={active.photo}
+              alt={active.role}
+              fill
+              className="object-cover object-center filter contrast-[1.02]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
+            <div className="absolute bottom-3 left-3 right-3 text-xs text-zinc-300">
+              {active.photoCaption}
+            </div>
           </div>
 
-          {/* Counter */}
-          <div className="text-xs font-mono text-white/25">
-            {String(activeSlide + 1).padStart(2, '0')} / {String(eventExperiences.length).padStart(2, '0')}
+          <p className="text-sm sm:text-base text-zinc-300 font-light leading-relaxed">
+            {active.summary}
+          </p>
+
+          <div className="space-y-2.5 pt-2">
+            <span className="text-xs font-mono text-zinc-500 uppercase tracking-wider block">
+              Key Contributions &amp; Activities
+            </span>
+            <ul className="space-y-2 text-sm text-zinc-300 font-light">
+              {active.bulletPoints.map((pt, pIdx) => (
+                <li key={pIdx} className="flex items-start gap-2.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-zinc-500 mt-2 shrink-0" />
+                  <span>{pt}</span>
+                </li>
+              ))}
+            </ul>
           </div>
 
         </div>

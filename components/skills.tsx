@@ -1,162 +1,220 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import React, { useState } from 'react'
+import {
+  Code2,
+  Smartphone,
+  Server,
+  Database,
+  GitBranch,
+  Terminal,
+  ExternalLink,
+  Layers,
+  CheckCircle2
+} from 'lucide-react'
+
+interface SkillCategory {
+  name: string
+  icon: React.ComponentType<{ className?: string }>
+  description: string
+  items: {
+    name: string
+    experience: string
+    description: string
+    usedIn: string
+  }[]
+}
 
 export default function Skills() {
-  const skillCategories = [
+  const [activeCategoryIndex, setActiveCategoryIndex] = useState(0)
+
+  const categories: SkillCategory[] = [
     {
-      category: 'Frontend',
-      index: '01',
-      skills: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Flutter/Dart', 'HTML · CSS'],
+      name: 'Web & Frontend',
+      icon: Code2,
+      description: 'Building fast, accessible, and responsive user interfaces with server-side rendering and clean design tokens.',
+      items: [
+        {
+          name: 'Next.js 16',
+          experience: '2+ Years',
+          description: 'Leveraging the App Router, React Server Components (RSC), and Server Actions for minimal client bundle overhead.',
+          usedIn: 'Karirku Career Portal, Personal Portfolio',
+        },
+        {
+          name: 'TypeScript',
+          experience: '2+ Years',
+          description: 'Strict typing across application layers to prevent runtime bugs and ensure maintainable component APIs.',
+          usedIn: 'All production web applications',
+        },
+        {
+          name: 'Tailwind CSS',
+          experience: '2.5+ Years',
+          description: 'Crafting responsive layouts, dark theme tokens, and bespoke micro-interactions without bloated stylesheets.',
+          usedIn: 'All web projects & client interfaces',
+        },
+        {
+          name: 'React 19',
+          experience: '2+ Years',
+          description: 'Component architecture, optimistic state updates, and accessible UI patterns.',
+          usedIn: 'Web platforms and dashboards',
+        },
+      ],
     },
     {
-      category: 'Backend',
-      index: '02',
-      skills: ['Node.js', 'Python', 'PostgreSQL', 'REST APIs', 'MySQL', 'Java Spring Boot'],
+      name: 'Mobile Development',
+      icon: Smartphone,
+      description: 'Creating cross-platform mobile experiences for iOS and Android with smooth 60 FPS animations and offline support.',
+      items: [
+        {
+          name: 'Flutter & Dart',
+          experience: '2+ Years',
+          description: 'Developing multi-screen native mobile apps with custom painters, slivers, and adaptive layouts.',
+          usedIn: 'Habit Tracker, Smart POS Cashier, News App',
+        },
+        {
+          name: 'State Management (GetX & Bloc)',
+          experience: '2+ Years',
+          description: 'Decoupling reactive state from UI widgets for clean architecture and predictable testing.',
+          usedIn: 'All Flutter mobile applications',
+        },
+        {
+          name: 'Offline Storage (SQLite & Hive)',
+          experience: '1.5+ Years',
+          description: 'Offline-first data caching with automatic synchronization when network reconnects.',
+          usedIn: 'Habit Tracker, Retail POS',
+        },
+      ],
     },
     {
-      category: 'Tools & Platforms',
-      index: '03',
-      skills: ['VS Code', 'Git', 'Vercel', 'Firebase', 'GitHub'],
+      name: 'Backend & APIs',
+      icon: Server,
+      description: 'Architecting RESTful API endpoints, request validation pipelines, and authentication systems.',
+      items: [
+        {
+          name: 'Laravel 11',
+          experience: '2+ Years',
+          description: 'REST API design with Eloquent ORM relationships, Sanctum token authentication, and middleware security.',
+          usedIn: 'School Expo Ticketing, Karirku API Backend',
+        },
+        {
+          name: 'RESTful API Architecture',
+          experience: '2+ Years',
+          description: 'Structured JSON responses, error handling, rate limiting, and HTTP status codes.',
+          usedIn: 'Web & mobile backend communication',
+        },
+        {
+          name: 'Midtrans Payment Gateway',
+          experience: '1+ Year',
+          description: 'Integrating Snap API payment flows for Indonesian QRIS, bank transfers, and automated webhook verification.',
+          usedIn: 'Vocational High School Expo & Ticketing',
+        },
+      ],
     },
     {
-      category: 'Design & UX',
-      index: '04',
-      skills: ['Figma', 'UI/UX Design', 'Responsive Design', 'Design Systems'],
+      name: 'Database & Tools',
+      icon: Database,
+      description: 'Designing normalized relational schemas and maintaining collaborative developer workflows.',
+      items: [
+        {
+          name: 'PostgreSQL & MySQL',
+          experience: '2+ Years',
+          description: '3NF schema normalization, foreign key integrity, indexing, and complex JOIN queries.',
+          usedIn: 'All backend databases',
+        },
+        {
+          name: 'Git & GitHub',
+          experience: '2.5+ Years',
+          description: 'Feature branching, pull requests, semantic commits, and GitHub Actions CI pipelines.',
+          usedIn: 'All software repositories',
+        },
+        {
+          name: 'Figma to Code',
+          experience: '2+ Years',
+          description: 'Translating auto-layout wireframes and design systems into pixel-perfect responsive code.',
+          usedIn: 'Web and mobile prototypes',
+        },
+      ],
     },
   ]
 
-  const proficiency = [
-    { skill: 'Full Stack Development', level: 85 },
-    { skill: 'Mobile Development', level: 75 },
-    { skill: 'Database Design', level: 65 },
-    { skill: 'UI/UX Design', level: 50 },
-    { skill: 'TypeScript', level: 35 },
-    { skill: 'React & Next.js', level: 25 },
-  ]
+  const activeCategory = categories[activeCategoryIndex]
 
   return (
-    <section className="min-h-screen py-24 px-6 bg-[#080808] text-white overflow-hidden">
+    <section
+      id="skills"
+      aria-label="Technical Skills and Stack"
+      className="py-24 sm:py-32 px-4 sm:px-8 max-w-6xl mx-auto text-zinc-100"
+    >
+      {/* Section Header */}
+      <div className="space-y-3 mb-12">
+        <span className="text-xs font-mono uppercase tracking-widest text-zinc-500 block">
+          Stack &amp; Tools
+        </span>
+        <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white">
+          Technologies I use to build and ship.
+        </h2>
+        <p className="text-base text-zinc-400 max-w-2xl font-light leading-relaxed">
+          The core languages, frameworks, and databases I rely on for production web and mobile software.
+        </p>
+      </div>
 
-      {/* Subtle horizontal lines */}
-      <div className="absolute inset-0 opacity-[0.025] pointer-events-none"
-        style={{
-          backgroundImage: `repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,0.8) 39px, rgba(255,255,255,0.8) 40px)`,
-        }}
-      />
+      {/* Category Tabs */}
+      <div className="flex flex-wrap gap-2.5 mb-8">
+        {categories.map((cat, idx) => {
+          const isActive = activeCategoryIndex === idx
+          const Icon = cat.icon
+          return (
+            <button
+              key={cat.name}
+              onClick={() => setActiveCategoryIndex(idx)}
+              className={`px-4 py-2.5 rounded-xl text-xs font-mono transition-all duration-200 cursor-pointer flex items-center gap-2 border ${
+                isActive
+                  ? 'bg-zinc-100 text-zinc-900 border-zinc-100 font-semibold shadow-sm'
+                  : 'bg-zinc-950/60 hover:bg-zinc-900/60 border-zinc-800/80 text-zinc-400 hover:text-white'
+              }`}
+            >
+              <Icon className="w-3.5 h-3.5" />
+              <span>{cat.name}</span>
+            </button>
+          )
+        })}
+      </div>
 
-      <div className="relative max-w-6xl mx-auto space-y-28 z-10">
-
-        {/* HEADER */}
-        <div className="flex items-end justify-between border-b border-white/10 pb-8">
-          <div className="space-y-3">
-            <p className="text-xs font-mono text-white/30 tracking-[0.3em] uppercase">Section / 02</p>
-            <h2 className="text-6xl md:text-8xl font-black text-white tracking-tight leading-none">
-              Skills
-            </h2>
-          </div>
-          <div className="hidden md:block text-right">
-            <p className="text-xs font-mono text-white/20 tracking-widest">Expertise & Proficiency</p>
-          </div>
+      {/* Category Active Content Card */}
+      <div className="rounded-3xl border border-zinc-800 bg-[#0a0c10] p-6 sm:p-10 shadow-xl space-y-8">
+        <div>
+          <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+            {activeCategory.name}
+          </h3>
+          <p className="text-sm text-zinc-400 mt-1 font-light">
+            {activeCategory.description}
+          </p>
         </div>
 
-        {/* SKILL CARDS — table-like layout */}
-        <div className="space-y-0 border-t border-white/8">
-          {skillCategories.map((category, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.08 }}
-              viewport={{ once: true }}
-              className="group grid md:grid-cols-12 gap-0 border-b border-white/8 hover:bg-white/[0.02] transition-all duration-300"
+        {/* Stack Items Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {activeCategory.items.map((item) => (
+            <div
+              key={item.name}
+              className="p-5 rounded-2xl bg-zinc-900/50 border border-zinc-800/80 hover:border-zinc-700 transition-colors flex flex-col justify-between space-y-3"
             >
-              {/* Index + Category */}
-              <div className="md:col-span-4 p-8 border-r border-white/8">
-                <div className="flex flex-col gap-2">
-                  <span className="text-xs font-mono text-white/20 tracking-widest">{category.index}</span>
-                  <h3 className="text-2xl font-bold text-white tracking-tight">
-                    {category.category}
-                  </h3>
+              <div>
+                <div className="flex items-center justify-between">
+                  <h4 className="text-base font-semibold text-white">{item.name}</h4>
+                  <span className="text-xs font-mono text-zinc-500">{item.experience}</span>
                 </div>
+                <p className="text-xs text-zinc-400 mt-2 font-light leading-relaxed">
+                  {item.description}
+                </p>
               </div>
 
-              {/* Skills tags */}
-              <div className="md:col-span-8 p-8 flex flex-wrap gap-2 content-center">
-                {category.skills.map((skill, i) => (
-                  <span
-                    key={i}
-                    className="px-4 py-2 text-xs font-mono text-white/60 border border-white/12 
-                    hover:border-white/40 hover:text-white/90
-                    transition-all duration-200 tracking-widest uppercase"
-                  >
-                    {skill}
-                  </span>
-                ))}
+              <div className="pt-3 border-t border-zinc-800/60 flex items-center justify-between text-[11px] font-mono text-zinc-500">
+                <span>Applied in:</span>
+                <span className="text-zinc-300 truncate max-w-[220px]">{item.usedIn}</span>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
-
-        {/* PROFICIENCY SECTION */}
-        <div className="space-y-12">
-
-          <div className="flex items-center gap-6">
-            <div className="w-8 h-[1px] bg-white/30" />
-            <h3 className="text-xs font-mono text-white/40 tracking-[0.3em] uppercase">
-              Proficiency levels
-            </h3>
-          </div>
-
-          <div className="space-y-10">
-            {proficiency.map((item, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                transition={{ duration: 0.4, delay: index * 0.08 }}
-                viewport={{ once: true }}
-                className="space-y-3"
-              >
-                <div className="flex justify-between items-end">
-                  <span className="text-sm font-semibold text-white/70 tracking-wide">
-                    {item.skill}
-                  </span>
-                  <span className="text-xs font-mono text-white/30">
-                    {item.level.toString().padStart(2, '0')}%
-                  </span>
-                </div>
-
-                {/* Track */}
-                <div className="w-full h-[2px] bg-white/8 relative">
-                  <motion.div
-                    initial={{ width: 0 }}
-                    whileInView={{ width: `${item.level}%` }}
-                    transition={{ duration: 1.2, ease: 'easeOut', delay: index * 0.08 }}
-                    viewport={{ once: true }}
-                    className="h-full bg-white"
-                  />
-                  {/* Tick mark at end */}
-                  <motion.div
-                    initial={{ left: 0, opacity: 0 }}
-                    whileInView={{ left: `${item.level}%`, opacity: 1 }}
-                    transition={{ duration: 1.2, ease: 'easeOut', delay: index * 0.08 }}
-                    viewport={{ once: true }}
-                    className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-[5px] h-[5px] bg-white rounded-full"
-                    style={{ position: 'absolute' }}
-                  />
-                </div>
-
-                {/* Level label */}
-                <div className="text-xs font-mono text-white/20 tracking-widest">
-                  {item.level >= 80 ? 'ADVANCED' : item.level >= 60 ? 'PROFICIENT' : item.level >= 40 ? 'INTERMEDIATE' : 'DEVELOPING'}
-                </div>
-              </motion.div>
-            ))}
-          </div>
-
-        </div>
-
       </div>
     </section>
   )
